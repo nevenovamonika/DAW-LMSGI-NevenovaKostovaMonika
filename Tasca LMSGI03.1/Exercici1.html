@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pràctica JavaScript</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header>
+    <h1 id="titol-principal">Benvingut/da</h1>
+    <h2 id="subtitol">Títol per canviar</h2>
+  </header>
+
+  <main>
+    <!-- Secció llista -->
+    <section id="ex-llista">
+      <h3>Llista dinàmica</h3>
+      <ul id="llista-dom">
+        <li>Element inicial 1</li>
+        <li>Element inicial 2</li>
+      </ul>
+      <div class="accions"></div>
+    </section>
+
+    <!-- Secció taula -->
+    <section id="ex-taula">
+      <h3>Taula dinàmica</h3>
+      <table id="taula-dades">
+        <thead>
+          <tr>
+            <th>Descripció</th>
+            <th>Valor</th>
+            <th>Data</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Inicial</td>
+            <td>7</td>
+            <td>01/01/2025</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="accions"></div>
+    </section>
+
+    <!-- Secció mode nit -->
+    <section id="ex-mode">
+      <h3>Mode nit</h3>
+      <div class="accions"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Nom Cognom</p>
+  </footer>
+
+  <!--1.1 COMPROVACIÓ DE NÚMEROS PARELLS.-->
+  <script>
+    const entrada = prompt("Introdueix un número sencer: ");
+    const numero = Number(entrada);
+
+    if (entrada === null || entrada.trim() === "" || !Number.isInteger(numero)) {
+      alert("Entrada no vàlida");
+    } else if (numero % 2 === 0) {
+      alert("Número parell");
+    } else {
+      alert("Número senar");
+    }
+  </script>
+
+  <!--1.2 CALCULADORA DE DESCOMPTE-->
+  <script>
+    {
+      const entradaPreu = prompt("Introdueix el preu original del producte (€):");
+      const entradaDescompte = prompt("Introdueix el percentatge de descompte (0-100):");
+
+      const preu = Number(entradaPreu);
+      const descompte = Number(entradaDescompte);
+
+      const preuInvalid =
+        entradaPreu === null ||
+        entradaPreu.trim() === "" ||
+        Number.isNaN(preu) ||
+        !Number.isFinite(preu) ||
+        preu <= 0;
+
+      const descompteInvalid =
+        entradaDescompte === null ||
+        entradaDescompte.trim() === "" ||
+        Number.isNaN(descompte) ||
+        !Number.isFinite(descompte) ||
+        descompte < 0 ||
+        descompte > 100;
+
+      if (preuInvalid || descompteInvalid) {
+        alert("Valor no vàlid");
+      } else {
+        const preuFinal = preu * (1 - descompte / 100);
+        alert(`Preu final: ${preuFinal.toFixed(2)} €`);
+      }
+    }
+  </script>
+</body>
+</html>
