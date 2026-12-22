@@ -102,5 +102,27 @@
       }
     }
   </script>
+
+  <!--1.3 ORDENACIÓ DE TRES PARAULES-->
+  <script>
+    {
+      const p1 = prompt("Introdueix la primera paraula:");
+      const p2 = prompt("Introdueix la segona paraula:");
+      const p3 = prompt("Introdueix la tercera paraula:");
+
+      const paraules = [p1, p2, p3];
+      const hiHaError = paraules.some((p) => p === null || p.trim() === "");
+
+      if (hiHaError) {
+        alert("Entrada no vàlida");
+      } else {
+        const netes = paraules.map((p) => p.trim());
+        const ordenades = [...netes].sort((a,b) =>
+          a.localeCompare(b, "ca", { sensitivity: "base" })
+        );
+        alert(`Paraules ordenades: ${ordenades.join(", ")}`);
+      }
+    }
+  </script>
 </body>
 </html>
