@@ -168,5 +168,25 @@
       }
     }
   </script>
+
+  <!--1.5 HORA DEL DIA-->
+  <script>
+    {
+      const hora = new Date().getHours();
+      let missatge = "";
+
+      if (hora < 9) {
+        missatge = "Molt bon dia";
+      } else if (hora < 14) {
+        missatge = "Bon dia";
+      } else if (hora < 21) {
+        missatge = "Bona tarda";
+      } else {
+        missatge = "Bona nit";
+      }
+
+      console.log(missatge);
+    }
+  </script>
 </body>
 </html>
