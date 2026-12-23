@@ -124,5 +124,49 @@
       }
     }
   </script>
+
+  <!--1.4 ESTACIÓ DE L'ANY-->
+  <script>
+    {
+      const entradaMes = prompt("Introdueix un número de mes (1-12):");
+
+      if (entradaMes === null || entradaMes.trim() === "") {
+        alert("Mes no vàlid);
+      } else {
+        const mes = Number(entradaMes.trim());
+
+        if (!Number.isInteger(mes) || mes < 1 || mes > 12) {
+          alert("Mes no vàlid);
+        } else {
+          let estacio = "";
+
+          switch (mes) {
+            case 1:
+            case 2:
+            case 12:
+              estacio = "Hivern";
+              break;
+            case 3:
+            case 4:
+            case 5:
+              estacio = "Primavera";
+              break;
+            case 6:
+            case 7:
+            case 8:
+              estacio = "Estiu";
+              break;
+            case 9:
+            case 10:
+            case 11:
+              estacio = "Tardor";
+              break;
+          }
+
+          alert(estacio);
+        }
+      }
+    }
+  </script>
 </body>
 </html>
