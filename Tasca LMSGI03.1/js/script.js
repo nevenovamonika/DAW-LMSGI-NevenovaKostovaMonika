@@ -32,4 +32,27 @@ if (llista && accionsLlista) {
   accionsLlista.appendChild(btnBuida);
   }
 }
+//2.3-TAULA DINÀMICA
+const taula = document.getElementById("taula-dades");
+const accionsTaula = document.querySelector("#ex-taula .accions");
+
+if (taula && accionsTaula) {
+  const tbody = taula.querySelector("tbody") || taula;
+  const btnNovaFila = document.createElement("button");
+  btnNovaFila.textContent = "Nova fila";
+
+  btnNovaFila.addEventListener("click", () => {
+    const numeroAleatori = Math.floor(Math.random() * 50) + 1;
+    const ara = new Date();
+    const dia = String(ara.getDate()).padStart(2, "0");
+    const mes = String(ara.getMonth() + 1).padStart(2, "0");
+    const any = ara.getFullYear();
+    const dataFormatada = `${dia}/${mes}/${any}`;
+    const fila = document.createElement("tr");
+    fila.innerHTML = `<td>Registre</td><td>${numeroAleatori}</td><td>${dataFormatada}</td>`;
+    tbody.appendChild(fila);
+  });
+
+  accionsTaula.appendChild(btnNovaFila);
+}
 });
