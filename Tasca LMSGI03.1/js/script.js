@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 //2.2-GESTIÓ DE LLISTA
 const llista = document.getElementById("llista-dom");
-const accionsLlista = document.querySelector("#ex-llista .accions);
+const accionsLlista = document.querySelector("#ex-llista .accions");
 
 if (llista && accionsLlista) {
   //BOTÓ-->("AFEGEIX ELEMENT")
