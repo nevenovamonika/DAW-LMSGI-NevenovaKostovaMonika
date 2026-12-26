@@ -69,10 +69,11 @@ if (accionsMode) {
 }
 
 //2.5-ESDEVENIMENTS DE TECLAT(CLICK SOBRE <li>)
-if (llista) {
-  llista.addEventListener("click", (event) => {
+const llistaClick = document.getElementById("llista-dom");
+  if (llistaClick) {
+  llistaClick.addEventListener("click", (event) => {
     const li = event.target.closest("li");
-    if (li && llista.contains(li)) {
+    if (li && llistaClick.contains(li)) {
       console.log(li.textContent);
     }
   });
