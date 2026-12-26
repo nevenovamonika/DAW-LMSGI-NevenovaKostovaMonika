@@ -67,4 +67,14 @@ if (accionsMode) {
 
   accionsMode.appendChild(btnModeNit);
 }
+
+//2.5-ESDEVENIMENTS DE TECLAT(CLICK SOBRE <li>)
+if (llista) {
+  llista.addEventListener("click", (event) => {
+    const li = event.target.closest("li");
+    if (li && llista.contains(li)) {
+      console.log(li.textContent);
+    }
+  });
+}
 });
