@@ -55,4 +55,16 @@ if (taula && accionsTaula) {
 
   accionsTaula.appendChild(btnNovaFila);
 }
+
+//2.4-MODE NIT
+const accionsMode = document.querySelector("#ex-mode .accions");
+if (accionsMode) {
+  const btnModeNit = document.createElement("button");
+  btnModeNit.textContent = "Mode nit";
+  btnModeNit.addEventListener("click", () => {
+    document.body.classList.toggle("nit");
+  });
+
+  accionsMode.appendChild(btnModeNit);
+}
 });
