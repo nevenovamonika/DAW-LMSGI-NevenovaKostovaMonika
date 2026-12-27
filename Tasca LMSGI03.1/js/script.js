@@ -78,4 +78,115 @@ const llistaClick = document.getElementById("llista-dom");
     }
   });
 }
+
+//EXERCICI 3-FORMULARI I VALIDACIÓ EN JAVASCRIPT (creació de <span class="error")
+const camps = {
+  nomUsuari: document.getElementById("nomUsuari"),
+  emailUsuari: document.getElementById("emailUsuari"),
+  pw1: document.getElementById("pw1"),
+  pw2: document.getElementById("pw2"),
+  codiPostal: document.getElementById("codiPostal"),
+  idioma: document.getElementById("idioma"),
+};
+
+const errors = {};
+
+Object.entries(camps).forEach(([clau, camp]) => {
+  if (!camp) return;
+  const span = document.createElement("span");
+  span.className = "error";
+  camp.insertAdjacentElement("afterend", span); // es col·loca just sota el camp
+  errors[clau] = span;
+});
+
+//EXERCICI 3-FORMULARI I VALIDACIÓ EN JAVASCRIPT (validacions a implementar)
+function validarCamp(clau) {
+  const camp = camps[clau];
+  const spanError = errors[clau];
+  if (!camp || !spanError) return false;
+
+  const valor = camp.value.trim();
+  let missatge = "";
+
+  if (clau === "nomUsuari") {
+    if (!/^[A-Za-z0-9]{5,}$/.test(valor)) {
+      missatge = "Mínim 5 caràcters, només lletres i números (sense espais).";
+    }
+  } else if (clau === "emailUsuari") {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor)) {
+      missatge = "Introdueix un correu vàlid (ha de contenir @ i .).";
+    }
+  } else if (clau === "pw1") {
+    if (camp.value.length < 8) {
+      missatge = "La contrasenya ha de tenir mínim 8 caràcters.";
+    }
+  } else if (clau === "pw2") {
+    if (!camp.value || camp.value !== camps.pw1.value) {
+      missatge = "Ha de coincidir exactament amb la contrasenya.";
+    }
+  } else if (clau === "codiPostal") {
+    if (!/^\d{5}$/.test(valor)) {
+      missatge = "El codi postal ha de tenir exactament 5 dígits numèrics.";
+    }
+  } else if (clau === "idioma") {
+    if (!camp.value) {
+      missatge = "Has de seleccionar una opció vàlida.";
+    }
+  }
+
+  spanError.textContent = missatge;
+  return missatge === "";
+}
+
+//EXERCICI 3- FORMULARI I VALIDACIÓ EN JAVASCRIPT (validació en temps real i control del botó)
+const form = document.getElementById("form-registre");
+const btnRegistre = document.getElementById("btn-registre");
+const resultat = document.getElementById("resultat");
+
+function campEsValid(clau) {
+  const camp = camps[clau];
+  if (!camp) return false;
+  const valor = camp.value.trim();
+
+  if (clau === "nomUsuari") return /^[A-Za-z0-9]{5,}$/.test(valor);
+  if (clau === "emailUsuari") return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor);
+  if (clau === "pw1") return camp.value.length >= 8;
+  if (clau === "pw2") return camp.value.length > 0 && camp.value === camps.pw1.value;
+  if (clau === "codiPostal") return /^\d{5}$/.test(valor);
+  if (clau === "idioma") return Boolean(camp.value);
+  return false;
+}
+
+function actualitzarBoto() {
+  if (!btnRegistre) return false;
+  const totValid = Object.keys(camps).every((clau) => campEsValid(clau));
+  btnRegistre.disabled = !totValid;
+  return totValid;
+}
+
+Object.entries(camps).forEach(([clau, camp]) => {
+  if (!camp) return;
+  const esdeveniment = camp.tagName === "SELECT" ? "change" : "input";
+  camp.addEventListener(esdeveniment, () => {
+    validarCamp(clau);
+    if (clau === "pw1") validarCamp("pw2");
+    actualitzarBoto();
+  });
+});
+
+actualitzarBoto();
+
+if (form && resultat) {
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const totValid = Object.keys(camps).every((clau) => validarCamp(clau));
+    actualitzarBoto();
+
+    if (!totValid) {
+      resultat.textContent = "Hi ha errors al formulari. Revisa els camps indicats.";
+    } else {
+      resultat.textContent = "Formulari vàlid. Registre correcte.";
+    }
+  });
+}
 });
